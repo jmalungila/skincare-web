@@ -1,0 +1,249 @@
+.breakouts-section {
+  padding: 4rem 0;
+}
+
+.break-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+}
+
+.break-header .eyebrow { margin-bottom: 1.5rem; }
+
+.break-header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.break-header p {
+  font-size: 1.1rem;
+  color: var(--brown-sugar);
+}
+
+/* ============================================
+   FACE MAP
+   ============================================ */
+.face-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 5rem;
+  background: white;
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.face-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.face-svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.zone {
+  fill: var(--bubblegum);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.25s, fill 0.25s;
+}
+
+.zone:hover {
+  opacity: 0.7;
+  fill: var(--marigold);
+}
+
+.zone.active {
+  fill: var(--bubblegum);
+  opacity: 0.85;
+  animation: pulse-zone 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-zone {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.55; }
+}
+
+.zone-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  fill: white;
+  pointer-events: none;
+}
+
+/* ============================================
+   ZONE INFO PANEL
+   ============================================ */
+.zone-info {
+  animation: card-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bubblegum);
+  padding: 0.4rem 0.85rem;
+  background: var(--bubblegum-soft);
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+
+.zone-info h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  color: var(--malachite);
+}
+
+.zone-block {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--page-bg);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--malachite);
+}
+
+.tip-block {
+  border-left-color: var(--lagoon);
+  background: var(--lagoon-soft);
+}
+
+.zone-block h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--brown-sugar);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-body);
+}
+
+.zone-block p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--malachite);
+}
+
+.zone-pager {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pager-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lagoon-soft);
+  transition: all 0.25s;
+  border: none;
+  padding: 0;
+}
+
+.pager-dot:hover {
+  background: var(--lagoon-tint);
+  transform: scale(1.2);
+}
+
+.pager-dot.is-active {
+  background: var(--bubblegum);
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* ============================================
+   GENERAL CAUSES
+   ============================================ */
+.general-causes {
+  margin-bottom: 5rem;
+}
+
+.block-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.block-sub {
+  text-align: center;
+  color: var(--brown-sugar);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.causes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.cause-card {
+  background: white;
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s;
+}
+.cause-card:hover { transform: translateY(-6px); }
+
+.cause-card > span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.cause-card h4 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cause-card p {
+  font-size: 0.85rem;
+  color: var(--brown-sugar);
+  line-height: 1.5;
+}
+
+/* ============================================
+   CTA
+   ============================================ */
+.break-cta {
+  text-align: center;
+  background: var(--bubblegum-soft);
+  padding: 3.5rem 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.break-cta h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.break-cta p {
+  margin-bottom: 1.5rem;
+  color: var(--brown-sugar);
+}
+
+@media (max-width: 920px) {
+  .face-map-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+  .causes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .causes-grid { grid-template-columns: 1fr; }
+}

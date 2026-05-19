@@ -1,0 +1,179 @@
+/* ============================================
+   GlowGuide - Global Styles
+   Color Palette (strictly enforced):
+   - Bubblegum  #F66483
+   - Marigold   #C877BF  (note: actual hex from palette card)
+   - Brown Sugar #A6480A
+   - Malachite  #15484C
+   - Lagoon     #30B8B2
+   ============================================ */
+
+:root {
+  --bubblegum: #F66483;
+  --marigold: #C877BF;
+  --brown-sugar: #A6480A;
+  --malachite: #15484C;
+  --lagoon: #30B8B2;
+
+  /* tints derived ONLY by alpha mixing of the palette colors */
+  --bubblegum-soft: #fde6ec;
+  --bubblegum-tint: #fbc9d6;
+  --lagoon-soft: #e6f7f5;
+  --lagoon-tint: #b9e8e3;
+  --malachite-soft: #d7e4e4;
+  --marigold-soft: #f4e4f1;
+  --brown-sugar-soft: #f5e7dc;
+
+  --page-bg: #fff8f2;
+  --ink: var(--malachite);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(21, 72, 76, 0.08);
+  --shadow-pop: 0 18px 40px rgba(246, 100, 131, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* decorative dotted background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(48, 184, 178, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a {
+  color: var(--bubblegum);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--marigold); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--malachite);
+}
+
+/* shared button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn-primary {
+  background: var(--bubblegum);
+  color: white;
+  box-shadow: var(--shadow-pop);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--marigold);
+}
+.btn-secondary {
+  background: var(--malachite);
+  color: white;
+}
+.btn-secondary:hover {
+  background: var(--lagoon);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--malachite);
+  border: 2px solid var(--malachite);
+}
+.btn-outline:hover {
+  background: var(--malachite);
+  color: white;
+}
+
+/* layout container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* section spacing */
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--brown-sugar);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+/* utility eyebrow tag */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--lagoon-soft);
+  color: var(--malachite);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .section { padding: 3.5rem 0; }
+}
